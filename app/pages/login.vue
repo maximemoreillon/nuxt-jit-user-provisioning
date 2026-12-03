@@ -1,5 +1,5 @@
 <template>
-  <v-card title="Auth" max-width="30rem" class="mx-auto my-8">
+  <v-card title="Login" max-width="30rem" class="mx-auto my-8">
     <v-card-text>
       <template v-if="loggedIn">
         <p>Current user:</p>

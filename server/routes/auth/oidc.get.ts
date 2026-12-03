@@ -3,17 +3,17 @@ export default defineOAuthOidcEventHandler({
     scope: ["openid", "profile"],
   },
   async onSuccess(event, { user }) {
-    // const dbuser = await upsertUser(user);
+    const dbuser = await upsertUser(user);
 
     await setUserSession(event, {
-      user,
+      user: dbuser,
     });
     // @ts-ignore
-    return sendRedirect(event, "/auth");
+    return sendRedirect(event, "/items");
   },
   onError(event, error) {
     console.error("OIDC error:", error);
     // @ts-ignore
-    return sendRedirect(event, "/auth");
+    return sendRedirect(event, "/login");
   },
 });

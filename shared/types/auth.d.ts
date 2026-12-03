@@ -1,9 +1,9 @@
 declare module "#auth-utils" {
   interface User {
-    // id: number;
+    id: number;
     sub: string;
-    name?: string;
-    email?: string;
+    name?: string | null;
+    email?: string | null;
   }
 
   interface UserSession {
